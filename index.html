@@ -1,542 +1,561 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="h-full">
+<html lang="pt-BR" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora Premium - Bloqueada</title>
+    <title>Calculadora Espanha | Euforia RP</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Inter Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Fontes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Ícones Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        neonCyan: '#00f3ff',
-                        neonBlue: '#0066ff',
-                        darkBg: '#090d16',
-                        cardBg: 'rgba(15, 23, 42, 0.65)',
-                    },
-                    boxShadow: {
-                        'neon-glow': '0 0 25px -5px rgba(0, 243, 255, 0.4), 0 0 10px -2px rgba(0, 102, 255, 0.3)',
-                        'neon-btn': '0 0 15px rgba(0, 243, 255, 0.5)',
-                        'glass-inset': 'inset 0 1px 1px rgba(255, 255, 255, 0.1)',
                     }
                 }
             }
         }
     </script>
-    <style>
-        /* Modern Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #090d16;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 3px;
-        }
-        
-        /* Ambient Animated Background Gradients */
-        .bg-glow-1 {
-            position: absolute;
-            top: -10%;
-            left: 20%;
-            width: 450px;
-            height: 450px;
-            background: radial-gradient(circle, rgba(0, 243, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
-            border-radius: 50%;
-            filter: blur(60px);
-            animation: float 10s infinite alternate ease-in-out;
-        }
-        .bg-glow-2 {
-            position: absolute;
-            bottom: -10%;
-            right: 20%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(0, 102, 255, 0.18) 0%, rgba(0, 0, 0, 0) 70%);
-            border-radius: 50%;
-            filter: blur(70px);
-            animation: float 12s infinite alternate-reverse ease-in-out;
-        }
-        @keyframes float {
-            0% { transform: translateY(0px) scale(1); }
-            100% { transform: translateY(-30px) scale(1.08); }
-        }
-
-        /* Glassmorphism Card Style */
-        .glass-card {
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-top: 1px solid rgba(255, 255, 255, 0.18);
-        }
-
-        .glass-input {
-            background: rgba(8, 14, 26, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(8px);
-        }
-
-        .glass-input:focus {
-            border-color: rgba(0, 243, 255, 0.6);
-            box-shadow: 0 0 12px rgba(0, 243, 255, 0.25);
-            outline: none;
-        }
-
-        /* Keypress effect for calculator */
-        .calc-btn {
-            transition: all 0.15s ease;
-        }
-        .calc-btn:active {
-            transform: scale(0.94);
-        }
-    </style>
 </head>
-<body class="bg-darkBg text-slate-100 font-sans min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+<body class="bg-[#05070c] text-slate-100 min-h-screen font-sans antialiased selection:bg-blue-500 selection:text-white flex flex-col relative">
 
-    <!-- Ambient Lighting FX -->
-    <div class="bg-glow-1 pointer-events-none"></div>
-    <div class="bg-glow-2 pointer-events-none"></div>
+    <!-- Imagem de Fundo Clean e Escura -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=80" 
+             onerror="this.style.display='none'" 
+             alt="Fundo" 
+             class="w-full h-full object-cover opacity-25">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#05070c]/80 via-[#05070c]/90 to-[#05070c]"></div>
+    </div>
 
-    <!-- Main Container -->
-    <main class="w-full max-w-md relative z-10">
-
-        <!-- ================================================== -->
-        <!-- VIEW 1: PAYWALL / LOCK SCREEN -->
-        <!-- ================================================== -->
-        <section id="paywall-screen" class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl transition-all duration-500 ease-out">
-            <!-- Header Icon & Status -->
-            <div class="flex flex-col items-center text-center">
-                <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-cyan-950/60 to-blue-900/40 border border-cyan-500/30 flex items-center justify-center mb-6 shadow-neon-glow relative group">
-                    <i class="fa-solid fa-lock text-3xl text-neonCyan group-hover:scale-110 transition-transform duration-300"></i>
-                    <span class="absolute -top-1 -right-1 flex h-4 w-4">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-4 w-4 bg-cyan-500"></span>
-                    </span>
-                </div>
-
-                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
-                    Pague para desbloquear a calculadora
-                </h1>
-                <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xs mb-6">
-                    Acesse o poder total de cálculos avançados, precisão ilimitada e funções exclusivas com nossa licença vitalícia.
-                </p>
+    <!-- Cabeçalho Minimalista -->
+    <header class="relative z-10 max-w-6xl mx-auto w-full px-4 pt-6 pb-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-blue-600/20 border border-blue-400/20 flex items-center justify-center text-blue-400 backdrop-blur-md">
+                <i class="ph-fill ph-crosshair text-xl"></i>
             </div>
-
-            <!-- Pricing Badge -->
-            <div class="bg-slate-900/80 border border-white/5 rounded-2xl p-4 mb-6 text-center shadow-glass-inset">
-                <span class="text-xs uppercase tracking-wider font-semibold text-cyan-400 block mb-1">Acesso Vitalício Pro</span>
-                <div class="flex items-baseline justify-center gap-1">
-                    <span class="text-sm font-medium text-slate-400">R$</span>
-                    <span class="text-4xl font-extrabold text-white tracking-tight">9,90</span>
-                    <span class="text-xs text-slate-400">/ pagamento único</span>
-                </div>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight text-white">ESPANHA <span class="text-slate-400 font-normal">| Euforia RP</span></h1>
+                <p class="text-xs text-slate-400">Calculadora rápida de armamentos & farm</p>
             </div>
+        </div>
 
-            <!-- Direct Payment / Unlock CTA -->
-            <button id="pay-btn" onclick="openPaymentModal()" class="w-full py-4 px-6 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-base rounded-xl shadow-neon-btn transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-3">
-                <i class="fa-solid fa-bolt text-slate-950"></i>
-                <span>Desbloquear Agora</span>
+        <!-- Seletor Direto: Preço Normal vs Parceria -->
+        <div class="flex items-center bg-white/[0.04] backdrop-blur-xl p-1 rounded-2xl border border-white/10 w-full sm:w-auto">
+            <button id="btn-price-normal" onclick="setPriceMode('normal')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/25">
+                <i class="ph-bold ph-tag"></i>
+                Preço Normal
             </button>
+            <button id="btn-price-partner" onclick="setPriceMode('partner')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white">
+                <i class="ph-bold ph-handshake"></i>
+                Com Parceria
+            </button>
+        </div>
+    </header>
 
-            <!-- Key activation option -->
-            <div class="mt-6 pt-6 border-t border-white/10 text-center">
-                <p class="text-xs text-slate-400 mb-3">Já possui uma chave de licença?</p>
-                <form onsubmit="handleKeyUnlock(event)" class="flex gap-2">
-                    <input type="text" id="license-key-input" placeholder="Cole sua chave aqui..." 
-                           class="glass-input flex-1 px-4 py-2.5 text-xs text-white rounded-xl placeholder-slate-500 transition-all duration-200">
-                    <button type="submit" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-cyan-500/30 rounded-xl text-xs font-semibold transition-all">
-                        Ativar
-                    </button>
-                </form>
-                <div id="key-error" class="hidden text-rose-400 text-xs mt-2 text-left flex items-center gap-1.5">
-                    <i class="fa-solid fa-circle-exclamation"></i>
-                    <span>Chave inválida. Dica: use <b>VIP2026</b> ou simule a compra!</span>
-                </div>
-            </div>
-
-            <!-- Features Mini List -->
-            <div class="mt-6 flex justify-around text-slate-400 text-xs">
-                <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-cyan-400"></i> Seguro</span>
-                <span class="flex items-center gap-1.5"><i class="fa-solid fa-infinity text-cyan-400"></i> Sem mensalidades</span>
-                <span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt text-cyan-400"></i> Instantâneo</span>
-            </div>
-        </section>
-
-
-        <!-- ================================================== -->
-        <!-- VIEW 2: CALCULATOR SCREEN (Initially Hidden) -->
-        <!-- ================================================== -->
-        <section id="calculator-screen" class="hidden glass-card rounded-3xl p-6 shadow-2xl transition-all duration-500 ease-out transform scale-95 opacity-0">
-            <!-- App Header / Status Bar -->
-            <div class="flex justify-between items-center mb-4 pb-3 border-b border-white/10">
-                <div class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block shadow-sm shadow-emerald-500/50"></span>
-                    <span class="text-xs font-medium text-slate-300">Licenciado Pro</span>
-                </div>
-                <div class="flex gap-2">
-                    <button onclick="lockCalculator()" title="Bloquear Novamente" class="text-slate-400 hover:text-cyan-400 text-xs px-2 py-1 rounded-lg bg-slate-900/50 border border-white/5 transition-all">
-                        <i class="fa-solid fa-lock text-xs mr-1"></i> Bloquear
-                    </button>
-                </div>
-            </div>
-
-            <!-- Calculator Display -->
-            <div class="bg-slate-950/80 border border-cyan-500/20 rounded-2xl p-4 mb-5 text-right flex flex-col justify-end min-h-[110px] shadow-glass-inset">
-                <div id="calc-expression" class="text-slate-400 text-xs sm:text-sm font-mono h-5 overflow-x-auto whitespace-nowrap"></div>
-                <div id="calc-display" class="text-white text-3xl sm:text-4xl font-semibold font-mono tracking-tight overflow-x-auto whitespace-nowrap text-neonCyan">0</div>
-            </div>
-
-            <!-- Calculator Keypad Grid -->
-            <div class="grid grid-cols-4 gap-2.5">
-                <!-- Row 1 -->
-                <button onclick="clearCalc()" class="calc-btn col-span-2 py-3.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 font-semibold text-sm">AC</button>
-                <button onclick="deleteLast()" class="calc-btn py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-white/5 font-semibold text-sm"><i class="fa-solid fa-backspace"></i></button>
-                <button onclick="appendOp('/')" class="calc-btn py-3.5 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/60 text-neonCyan border border-cyan-500/30 font-semibold text-base">÷</button>
-
-                <!-- Row 2 -->
-                <button onclick="appendNum('7')" class="calc-btn py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/60 text-white border border-white/5 font-medium text-lg">7</button>
-                <button onclick="appendNum('8')" class="calc-btn py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/60 text-white border border-white/5 font-medium text-lg">8</button>
-                <button onclick="appendNum('9')" class="calc-btn py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/60 text-white border border-white/5 font-medium text-lg">9</button>
-                <button onclick="appendOp('*')" class="calc-btn py-3.5 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/60 text-neonCyan border border-cyan-500/30 font-semibold text-base">×</button>
-
-                <!-- Row 3 -->
-                <button onclick="appendNum('4')" class="calc-btn py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/60 text-white border border-white/5 font-medium text-lg">4</button>
-                <button onclick="appendNum('5')" class="calc-btn py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/60 text-white border border-white/5 font-medium text-lg">5</button>
-                <button onclick="appendNum('6')" class="calc-btn py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/60 text-white border border-white/5 font-medium text-lg">6</button>
-                <button onclick="appendOp('-')" class="calc-btn py-3.5 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/60 text-neonCyan border border-cyan-500/30 font-semibold text-base">−</button>
-
-                <!-- Row 4 -->
-                <button onclick="appendNum('1')" class="calc-btn py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/60 text-white border border-white/5 font-medium text-lg">1</button>
-                <button onclick="appendNum('2')" class="calc-btn py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/60 text-white border border-white/5 font-medium text-lg">2</button>
-                <button onclick="appendNum('3')" class="calc-btn py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/60 text-white border border-white/5 font-medium text-lg">3</button>
-                <button onclick="appendOp('+')" class="calc-btn py-3.5 rounded-xl bg-cyan-950/60 hover:bg-cyan-900/60 text-neonCyan border border-cyan-500/30 font-semibold text-base">+</button>
-
-                <!-- Row 5 -->
-                <button onclick="appendNum('0')" class="calc-btn py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/60 text-white border border-white/5 font-medium text-lg">0</button>
-                <button onclick="appendNum('.')" class="calc-btn py-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/60 text-white border border-white/5 font-medium text-lg">,</button>
-                <button onclick="appendOp('%')" class="calc-btn py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-white/5 font-semibold text-sm">%</button>
-                <button onclick="calculateResult()" class="calc-btn py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-lg shadow-neon-btn">=</button>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ================================================== -->
-    <!-- SIMULATED PAYMENT MODAL -->
-    <!-- ================================================== -->
-    <div id="payment-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
-        <div class="glass-card max-w-sm w-full rounded-3xl p-6 text-center border border-cyan-500/30 shadow-2xl transform scale-90 transition-transform duration-300" id="payment-modal-content">
-            
-            <!-- Step 1: Loading / Processing -->
-            <div id="pay-step-processing" class="py-4">
-                <div class="relative w-16 h-16 mx-auto mb-4 flex items-center justify-center">
-                    <div class="absolute inset-0 rounded-full border-4 border-cyan-500/20 border-t-neonCyan animate-spin"></div>
-                    <i class="fa-solid fa-qrcode text-neonCyan text-xl"></i>
-                </div>
-                <h3 class="text-lg font-bold text-white mb-1">Processando Pagamento Pix...</h3>
-                <p class="text-xs text-slate-400">Simulando confirmação de recebimento instantâneo.</p>
-            </div>
-
-            <!-- Step 2: Success Notice -->
-            <div id="pay-step-success" class="hidden py-4">
-                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto mb-4 text-2xl">
-                    <i class="fa-solid fa-check"></i>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-1">Pagamento Confirmado!</h3>
-                <p class="text-xs text-slate-300 mb-4">Sua licença vitalícia foi ativada com sucesso.</p>
-                <div class="bg-slate-900/80 rounded-xl p-3 border border-white/10 font-mono text-xs text-cyan-400 mb-4">
-                    CHAVE: VIP-UNLOCK-SUCCESS
-                </div>
-            </div>
-
+    <!-- Barra de Modos Ultra Clean -->
+    <div class="relative z-10 max-w-6xl mx-auto w-full px-4 mb-6">
+        <div class="grid grid-cols-2 gap-2 bg-white/[0.03] backdrop-blur-xl p-1.5 rounded-2xl border border-white/10">
+            <button id="tab-unit-to-money" onclick="switchTab('unit-to-money')" class="py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all bg-white/10 text-white flex items-center justify-center gap-2">
+                <i class="ph-bold ph-plus-minus text-blue-400"></i>
+                Unidades → Valor
+            </button>
+            <button id="tab-money-to-unit" onclick="switchTab('money-to-unit')" class="py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-400 hover:text-white flex items-center justify-center gap-2">
+                <i class="ph-bold ph-currency-dollar text-emerald-400"></i>
+                Valor → Unidades
+            </button>
         </div>
     </div>
 
-    <!-- Toast Notification Container -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-2xl border border-cyan-500/40 shadow-neon-glow flex items-center gap-3">
-        <i id="toast-icon" class="fa-solid fa-circle-check text-cyan-400"></i>
-        <span id="toast-message" class="text-xs font-medium"></span>
+    <!-- Área Principal -->
+    <main class="relative z-10 max-w-6xl mx-auto w-full px-4 pb-12 flex-grow">
+        
+        <!-- ========================================================= -->
+        <!-- MODO 1: UNIDADE -> DINHEIRO                               -->
+        <!-- ========================================================= -->
+        <div id="view-unit-to-money" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Coluna de Armas (7 colunas) -->
+            <div class="lg:col-span-7 space-y-3">
+                <!-- Filtro Rápido + Limpar -->
+                <div class="flex items-center gap-2">
+                    <div class="relative flex-grow">
+                        <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="search-weapon" oninput="renderWeaponsList()" placeholder="Filtrar arma (ex: AK 47, G3, Magnum)..." class="w-full bg-white/[0.04] backdrop-blur-xl border border-white/10 rounded-2xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-white/25 transition-colors">
+                    </div>
+                    <button onclick="clearCart()" class="px-4 py-2.5 rounded-2xl bg-white/[0.04] hover:bg-red-500/20 text-slate-300 hover:text-red-300 border border-white/10 text-xs font-semibold transition-all shrink-0">
+                        Limpar
+                    </button>
+                </div>
+
+                <!-- Lista Limpa de Armas -->
+                <div id="weapons-grid" class="space-y-2">
+                    <!-- Renderizado via JS -->
+                </div>
+            </div>
+
+            <!-- Coluna de Resumo & Totais (5 colunas) -->
+            <div class="lg:col-span-5 lg:sticky lg:top-6 space-y-4">
+                
+                <!-- Card Principal de Soma -->
+                <div class="bg-white/[0.04] backdrop-blur-2xl rounded-3xl border border-white/10 p-6 shadow-2xl space-y-5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Resumo do Pedido</span>
+                        <!-- Botão rápido de alternar parceria direto no resumo -->
+                        <button onclick="togglePriceMode()" id="summary-mode-pill" class="px-3 py-1 rounded-full text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-400/20 hover:bg-blue-500/30 transition-all flex items-center gap-1.5">
+                            <i class="ph-bold ph-arrows-left-right"></i>
+                            <span>Tabela Normal</span>
+                        </button>
+                    </div>
+
+                    <!-- Itens no carrinho -->
+                    <div id="cart-items-container" class="max-h-56 overflow-y-auto space-y-2 pr-1">
+                        <p class="text-center py-6 text-slate-500 text-xs">Toque em + ao lado da arma para somar.</p>
+                    </div>
+
+                    <!-- Comparativo Automático (Normal vs Parceria) -->
+                    <div class="pt-4 border-t border-white/10 space-y-3">
+                        <div class="flex justify-between items-center text-xs text-slate-400">
+                            <span>Quantidade total:</span>
+                            <span id="summary-total-units" class="font-bold text-white">0 unidades</span>
+                        </div>
+
+                        <!-- Destaque do Valor Ativo -->
+                        <div class="p-4 rounded-2xl bg-black/30 border border-white/10 flex items-center justify-between">
+                            <div>
+                                <span id="active-total-label" class="text-xs text-slate-400 block">Total (Preço Normal)</span>
+                                <span id="summary-total-price" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">R$ 0</span>
+                            </div>
+                            <div class="text-right">
+                                <span id="alt-total-label" class="text-[11px] text-emerald-400/80 block">Na Parceria seria</span>
+                                <span id="summary-alt-price" class="text-sm font-bold text-emerald-400">R$ 0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="copyReceipt()" class="w-full py-3.5 px-4 rounded-2xl bg-white text-slate-950 hover:bg-slate-200 active:scale-[0.99] font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg">
+                        <i class="ph-bold ph-copy text-base"></i>
+                        Copiar Pedido
+                    </button>
+                </div>
+
+                <!-- Mini Calculadora de Farm -->
+                <div class="bg-white/[0.03] backdrop-blur-xl rounded-3xl border border-white/10 p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-white block">Farm (R$ 360/un)</span>
+                        <span class="text-[11px] text-slate-400">Digite a quantidade</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="farm-qty" min="0" placeholder="0" oninput="calculateFarm()" class="w-20 bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-sm font-bold text-center text-white focus:outline-none focus:border-white/30">
+                        <div class="px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-400/20 text-amber-300 font-bold text-sm min-w-[95px] text-right" id="farm-total">
+                            R$ 0
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MODO 2: DINHEIRO -> UNIDADES                              -->
+        <!-- ========================================================= -->
+        <div id="view-money-to-unit" class="hidden space-y-6">
+            
+            <!-- Caixa de Valor Clean -->
+            <div class="bg-white/[0.04] backdrop-blur-2xl rounded-3xl border border-white/10 p-6 sm:p-8 text-center max-w-2xl mx-auto space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
+                    Calculando pela tabela: <strong id="budget-mode-label" class="text-blue-400">Normal</strong>
+                    <button onclick="togglePriceMode()" class="ml-1 underline text-white hover:text-blue-300 font-semibold">(Trocar)</button>
+                </div>
+
+                <div class="relative max-w-sm mx-auto">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-lg">R$</span>
+                    <input type="text" id="budget-input" oninput="handleBudgetInput(this)" placeholder="0" class="w-full bg-black/40 border border-white/15 focus:border-white/40 rounded-2xl pl-12 pr-4 py-3.5 text-2xl sm:text-3xl font-extrabold text-white text-center focus:outline-none transition-all">
+                </div>
+
+                <!-- Botões rápidos -->
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <button onclick="addBudget(100000)" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300 transition-all">+ 100k</button>
+                    <button onclick="addBudget(300000)" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300 transition-all">+ 300k</button>
+                    <button onclick="addBudget(500000)" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300 transition-all">+ 500k</button>
+                    <button onclick="addBudget(1000000)" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300 transition-all">+ 1M</button>
+                    <button onclick="setBudget(0)" class="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-xs font-semibold text-red-300 transition-all">Zerar</button>
+                </div>
+            </div>
+
+            <!-- Grid de Resultados Limpo -->
+            <div id="budget-results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <!-- Renderizado via JS -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Toast Flutuante -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900/90 backdrop-blur-xl border border-white/15 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+            <i class="ph-fill ph-check-circle text-emerald-400 text-xl"></i>
+            <span id="toast-text" class="text-xs font-bold">Copiado com sucesso!</span>
+        </div>
     </div>
 
-    <!-- JavaScript Logic -->
     <script>
-        // --- APP STATE MANAGEMENT ---
-        let isUnlocked = localStorage.getItem('calc_unlocked') === 'true';
+        // Tabela Oficial Facção Espanha - Euforia RP
+        const WEAPONS_DATA = [
+            { id: 'magnum', name: 'MAGNUM', normal: 63000, partner: 59400 },
+            { id: 'hkp7m10', name: 'HK P7M10', normal: 66000, partner: 63000 },
+            { id: 'deagle', name: 'DESERT EAGLE', normal: 70800, partner: 66000 },
+            { id: 'ptmk2', name: 'PT MK2', normal: 84000, partner: 78000 },
+            { id: 'mp5', name: 'MP5', normal: 115200, partner: 106800 },
+            { id: 'thompson', name: 'THOMPSON', normal: 117200, partner: 108000 },
+            { id: 'mp5mk2', name: 'MP5 MK2', normal: 132000, partner: 120000 },
+            { id: 'mtar', name: 'MTAR', normal: 156000, partner: 144000 },
+            { id: 'ak74', name: 'AK 74', normal: 162000, partner: 150000 },
+            { id: 'famas', name: 'FAMAS', normal: 168000, partner: 156000 },
+            { id: 'm60', name: 'M60', normal: 174000, partner: 162000 },
+            { id: 'famasmk2', name: 'FAMAS S MK2', normal: 180000, partner: 168000 },
+            { id: 'ak47', name: 'AK 47', normal: 186000, partner: 174000 },
+            { id: 'm4a1', name: 'M4A1', normal: 192000, partner: 180000 },
+            { id: 'scar', name: 'SCAR', normal: 204000, partner: 192000 },
+            { id: 'parafal', name: 'PARAFAL', normal: 216000, partner: 204000 },
+            { id: 'g3', name: 'G3', normal: 228000, partner: 216000 }
+        ];
 
-        window.onload = function() {
-            if (isUnlocked) {
-                showCalculatorDirectly();
-            }
+        const FARM_UNIT_PRICE = 360;
+
+        let state = {
+            priceMode: 'normal', // 'normal' | 'partner'
+            activeTab: 'unit-to-money',
+            cart: {},
+            budget: 0
         };
 
-        // --- UNLOCK / PAYMENT FLOW ---
-        function openPaymentModal() {
-            const modal = document.getElementById('payment-modal');
-            const modalContent = document.getElementById('payment-modal-content');
-            const stepProcessing = document.getElementById('pay-step-processing');
-            const stepSuccess = document.getElementById('pay-step-success');
-
-            stepProcessing.classList.remove('hidden');
-            stepSuccess.classList.add('hidden');
-
-            modal.classList.remove('hidden');
-            setTimeout(() => {
-                modal.classList.remove('opacity-0');
-                modalContent.classList.remove('scale-90');
-            }, 10);
-
-            // Simulate automatic payment approval after 1.8 seconds
-            setTimeout(() => {
-                stepProcessing.classList.add('hidden');
-                stepSuccess.classList.remove('hidden');
-
-                // Auto unlock after showing success
-                setTimeout(() => {
-                    closePaymentModal();
-                    unlockCalculator();
-                }, 1400);
-            }, 1800);
+        function formatMoney(value) {
+            return 'R$ ' + Math.floor(value).toLocaleString('pt-BR');
         }
 
-        function closePaymentModal() {
-            const modal = document.getElementById('payment-modal');
-            const modalContent = document.getElementById('payment-modal-content');
-            modal.classList.add('opacity-0');
-            modalContent.classList.add('scale-90');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-            }, 300);
+        function togglePriceMode() {
+            setPriceMode(state.priceMode === 'normal' ? 'partner' : 'normal');
         }
 
-        function handleKeyUnlock(e) {
-            e.preventDefault();
-            const input = document.getElementById('license-key-input');
-            const errorMsg = document.getElementById('key-error');
-            const val = input.value.trim().toUpperCase();
+        function setPriceMode(mode) {
+            state.priceMode = mode;
 
-            // Accept VIP2026 or any key with 5+ chars for fun demo
-            if (val === 'VIP2026' || val.length >= 5) {
-                errorMsg.classList.add('hidden');
-                showToast("Licença ativada com sucesso!", "fa-circle-check");
-                unlockCalculator();
+            const btnNormal = document.getElementById('btn-price-normal');
+            const btnPartner = document.getElementById('btn-price-partner');
+            const pill = document.getElementById('summary-mode-pill');
+            const budgetLabel = document.getElementById('budget-mode-label');
+
+            if (mode === 'normal') {
+                btnNormal.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/25';
+                btnPartner.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white';
+                pill.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-400/20 hover:bg-blue-500/30 transition-all flex items-center gap-1.5';
+                pill.querySelector('span').textContent = 'Tabela Normal';
+                budgetLabel.textContent = 'Normal';
+                budgetLabel.className = 'text-blue-400';
             } else {
-                errorMsg.classList.remove('hidden');
+                btnPartner.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-emerald-600 text-white shadow-lg shadow-emerald-600/25';
+                btnNormal.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white';
+                pill.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/20 hover:bg-emerald-500/30 transition-all flex items-center gap-1.5';
+                pill.querySelector('span').textContent = 'Com Parceria';
+                budgetLabel.textContent = 'Parceria';
+                budgetLabel.className = 'text-emerald-400';
             }
+
+            renderWeaponsList();
+            updateCartSummary();
+            renderBudgetResults();
         }
 
-        function unlockCalculator() {
-            isUnlocked = true;
-            localStorage.setItem('calc_unlocked', 'true');
+        function switchTab(tab) {
+            state.activeTab = tab;
+            const tabUnit = document.getElementById('tab-unit-to-money');
+            const tabMoney = document.getElementById('tab-money-to-unit');
+            const viewUnit = document.getElementById('view-unit-to-money');
+            const viewMoney = document.getElementById('view-money-to-unit');
 
-            const paywall = document.getElementById('paywall-screen');
-            const calc = document.getElementById('calculator-screen');
-
-            // Fade out paywall
-            paywall.classList.add('scale-95', 'opacity-0');
-
-            setTimeout(() => {
-                paywall.classList.add('hidden');
-                calc.classList.remove('hidden');
-
-                // Trigger smooth entrance
-                setTimeout(() => {
-                    calc.classList.remove('scale-95', 'opacity-0');
-                }, 50);
-            }, 400);
-        }
-
-        function showCalculatorDirectly() {
-            document.getElementById('paywall-screen').classList.add('hidden', 'opacity-0');
-            const calc = document.getElementById('calculator-screen');
-            calc.classList.remove('hidden', 'scale-95', 'opacity-0');
-        }
-
-        function lockCalculator() {
-            isUnlocked = false;
-            localStorage.setItem('calc_unlocked', 'false');
-
-            const paywall = document.getElementById('paywall-screen');
-            const calc = document.getElementById('calculator-screen');
-
-            calc.classList.add('scale-95', 'opacity-0');
-
-            setTimeout(() => {
-                calc.classList.add('hidden');
-                paywall.classList.remove('hidden');
-
-                setTimeout(() => {
-                    paywall.classList.remove('scale-95', 'opacity-0');
-                }, 50);
-            }, 400);
-
-            showToast("Calculadora bloqueada.", "fa-lock");
-        }
-
-        function showToast(msg, icon = "fa-info-circle") {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-message');
-            const toastIcon = document.getElementById('toast-icon');
-
-            toastMsg.innerText = msg;
-            toastIcon.className = `fa-solid ${icon} text-neonCyan`;
-
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
-
-
-        // --- CALCULATOR ENGINE LOGIC ---
-        let currentInput = '0';
-        let previousInput = '';
-        let operation = null;
-        let shouldResetDisplay = false;
-
-        const displayEl = document.getElementById('calc-display');
-        const expressionEl = document.getElementById('calc-expression');
-
-        function updateDisplay() {
-            displayEl.innerText = currentInput;
-            if (operation !== null) {
-                expressionEl.innerText = `${previousInput} ${getOpSymbol(operation)}`;
+            if (tab === 'unit-to-money') {
+                tabUnit.className = 'py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all bg-white/10 text-white flex items-center justify-center gap-2';
+                tabMoney.className = 'py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-400 hover:text-white flex items-center justify-center gap-2';
+                viewUnit.classList.remove('hidden');
+                viewMoney.classList.add('hidden');
             } else {
-                expressionEl.innerText = '';
+                tabMoney.className = 'py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all bg-white/10 text-white flex items-center justify-center gap-2';
+                tabUnit.className = 'py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-400 hover:text-white flex items-center justify-center gap-2';
+                viewMoney.classList.remove('hidden');
+                viewUnit.classList.add('hidden');
+                renderBudgetResults();
             }
         }
 
-        function getOpSymbol(op) {
-            switch(op) {
-                case '*': return '×';
-                case '/': return '÷';
-                case '-': return '−';
-                default: return op;
-            }
+        // =========================================================================
+        // MODO 1: UNIDADES -> DINHEIRO
+        // =========================================================================
+
+        function updateQuantity(weaponId, delta) {
+            const current = state.cart[weaponId] || 0;
+            const next = Math.max(0, current + delta);
+            if (next === 0) delete state.cart[weaponId];
+            else state.cart[weaponId] = next;
+
+            renderWeaponsList();
+            updateCartSummary();
         }
 
-        function appendNum(number) {
-            if (currentInput === '0' || shouldResetDisplay) {
-                if (number === '.') {
-                    currentInput = '0.';
-                } else {
-                    currentInput = number;
-                }
-                shouldResetDisplay = false;
-            } else {
-                if (number === '.' && currentInput.includes('.')) return;
-                if (currentInput.length > 12) return; // limit length
-                currentInput += number;
-            }
-            updateDisplay();
+        function setDirectQuantity(weaponId, value) {
+            const parsed = parseInt(value, 10);
+            if (isNaN(parsed) || parsed <= 0) delete state.cart[weaponId];
+            else state.cart[weaponId] = parsed;
+            updateCartSummary();
         }
 
-        function appendOp(op) {
-            if (op === '%') {
-                currentInput = (parseFloat(currentInput) / 100).toString();
-                updateDisplay();
+        function clearCart() {
+            state.cart = {};
+            renderWeaponsList();
+            updateCartSummary();
+            showToast('Carrinho zerado');
+        }
+
+        function renderWeaponsList() {
+            const grid = document.getElementById('weapons-grid');
+            const searchTerm = document.getElementById('search-weapon').value.toLowerCase().trim();
+            const isPartner = state.priceMode === 'partner';
+
+            const filtered = WEAPONS_DATA.filter(w => w.name.toLowerCase().includes(searchTerm));
+
+            grid.innerHTML = filtered.map(weapon => {
+                const qty = state.cart[weapon.id] || 0;
+                const isSelected = qty > 0;
+
+                return `
+                    <div class="px-4 py-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-xl border ${isSelected ? (isPartner ? 'border-emerald-400/40 bg-emerald-950/20' : 'border-blue-400/40 bg-blue-950/20') : 'border-white/10'} transition-all flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <h3 class="font-bold text-sm text-white truncate">${weapon.name}</h3>
+                            <!-- Exibe os dois preços da tabela de forma limpa -->
+                            <div class="flex items-center gap-2 mt-0.5 text-xs">
+                                <span class="${!isPartner ? 'text-blue-400 font-extrabold' : 'text-slate-500 line-through'}">
+                                    ${formatMoney(weapon.normal)}
+                                </span>
+                                <span class="text-slate-600">•</span>
+                                <span class="${isPartner ? 'text-emerald-400 font-extrabold' : 'text-slate-400'}">
+                                    Parceria: ${formatMoney(weapon.partner)}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Controle de Quantidade -->
+                        <div class="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/10 shrink-0">
+                            <button onclick="updateQuantity('${weapon.id}', -1)" class="w-7 h-7 rounded-lg hover:bg-white/10 text-slate-300 flex items-center justify-center transition-colors">
+                                <i class="ph-bold ph-minus text-xs"></i>
+                            </button>
+                            <input type="number" min="0" value="${qty === 0 ? '' : qty}" placeholder="0" 
+                                oninput="setDirectQuantity('${weapon.id}', this.value)"
+                                class="w-10 text-center bg-transparent font-bold text-sm text-white focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                            <button onclick="updateQuantity('${weapon.id}', 1)" class="w-7 h-7 rounded-lg ${isPartner ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-blue-600 hover:bg-blue-500'} text-white flex items-center justify-center transition-colors">
+                                <i class="ph-bold ph-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateCartSummary() {
+            const container = document.getElementById('cart-items-container');
+            const totalUnitsEl = document.getElementById('summary-total-units');
+            const totalPriceEl = document.getElementById('summary-total-price');
+            const altPriceEl = document.getElementById('summary-alt-price');
+            const activeLabelEl = document.getElementById('active-total-label');
+            const altLabelEl = document.getElementById('alt-total-label');
+
+            const isPartner = state.priceMode === 'partner';
+            const entries = Object.entries(state.cart).filter(([_, qty]) => qty > 0);
+
+            if (entries.length === 0) {
+                container.innerHTML = `<p class="text-center py-6 text-slate-500 text-xs">Toque em + ao lado da arma para somar.</p>`;
+                totalUnitsEl.textContent = '0 unidades';
+                totalPriceEl.textContent = 'R$ 0';
+                altPriceEl.textContent = 'R$ 0';
                 return;
             }
 
-            if (operation !== null && !shouldResetDisplay) {
-                calculateResult();
-            }
+            let totalUnits = 0;
+            let totalNormal = 0;
+            let totalPartner = 0;
 
-            previousInput = currentInput;
-            operation = op;
-            shouldResetDisplay = true;
-            updateDisplay();
-        }
+            container.innerHTML = entries.map(([id, qty]) => {
+                const weapon = WEAPONS_DATA.find(w => w.id === id);
+                const subNormal = weapon.normal * qty;
+                const subPartner = weapon.partner * qty;
+                const activeSub = isPartner ? subPartner : subNormal;
 
-        function calculateResult() {
-            if (operation === null || shouldResetDisplay) return;
+                totalUnits += qty;
+                totalNormal += subNormal;
+                totalPartner += subPartner;
 
-            let result = 0;
-            const prev = parseFloat(previousInput);
-            const current = parseFloat(currentInput);
+                return `
+                    <div class="flex items-center justify-between text-xs py-1.5 border-b border-white/5 last:border-0">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-white bg-white/10 px-2 py-0.5 rounded-md">${qty}x</span>
+                            <span class="text-slate-200 font-medium">${weapon.name}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-white">${formatMoney(activeSub)}</span>
+                            <button onclick="updateQuantity('${id}', -${qty})" class="text-slate-500 hover:text-red-400">
+                                <i class="ph-bold ph-x"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
 
-            if (isNaN(prev) || isNaN(current)) return;
+            totalUnitsEl.textContent = `${totalUnits} ${totalUnits === 1 ? 'unidade' : 'unidades'}`;
 
-            switch (operation) {
-                case '+':
-                    result = prev + current;
-                    break;
-                case '-':
-                    result = prev - current;
-                    break;
-                case '*':
-                    result = prev * current;
-                    break;
-                case '/':
-                    if (current === 0) {
-                        showToast("Divisão por zero não é permitida", "fa-triangle-exclamation");
-                        clearCalc();
-                        return;
-                    }
-                    result = prev / current;
-                    break;
-                default:
-                    return;
-            }
-
-            // Round to prevent floating overflow issues
-            result = Math.round(result * 100000000) / 100000000;
-            
-            expressionEl.innerText = `${previousInput} ${getOpSymbol(operation)} ${currentInput} =`;
-            currentInput = result.toString();
-            operation = null;
-            shouldResetDisplay = true;
-            displayEl.innerText = currentInput;
-        }
-
-        function clearCalc() {
-            currentInput = '0';
-            previousInput = '';
-            operation = null;
-            shouldResetDisplay = false;
-            updateDisplay();
-        }
-
-        function deleteLast() {
-            if (shouldResetDisplay) return;
-            if (currentInput.length === 1 || (currentInput.length === 2 && currentInput.startsWith('-'))) {
-                currentInput = '0';
+            if (isPartner) {
+                activeLabelEl.textContent = 'Total Com Parceria';
+                totalPriceEl.textContent = formatMoney(totalPartner);
+                totalPriceEl.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-400 tracking-tight';
+                
+                altLabelEl.textContent = 'Preço Normal seria';
+                altLabelEl.className = 'text-[11px] text-slate-400 block';
+                altPriceEl.textContent = formatMoney(totalNormal);
+                altPriceEl.className = 'text-sm font-semibold text-slate-400 line-through';
             } else {
-                currentInput = currentInput.slice(0, -1);
+                activeLabelEl.textContent = 'Total Preço Normal';
+                totalPriceEl.textContent = formatMoney(totalNormal);
+                totalPriceEl.className = 'text-2xl sm:text-3xl font-extrabold text-white tracking-tight';
+                
+                altLabelEl.textContent = 'Com Parceria fica';
+                altLabelEl.className = 'text-[11px] text-emerald-400/80 block';
+                altPriceEl.textContent = formatMoney(totalPartner);
+                altPriceEl.className = 'text-sm font-bold text-emerald-400';
             }
-            updateDisplay();
         }
 
-        // --- KEYBOARD SUPPORT ---
-        window.addEventListener('keydown', (e) => {
-            if (!isUnlocked) return; // Disable calc keys if locked
+        function calculateFarm() {
+            const qty = parseInt(document.getElementById('farm-qty').value, 10) || 0;
+            document.getElementById('farm-total').textContent = formatMoney(Math.max(0, qty) * FARM_UNIT_PRICE);
+        }
 
-            if ((e.key >= '0' && e.key <= '9') || e.key === '.') {
-                appendNum(e.key);
-            } else if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') {
-                appendOp(e.key);
-            } else if (e.key === 'Enter' || e.key === '=') {
-                e.preventDefault();
-                calculateResult();
-            } else if (e.key === 'Backspace') {
-                deleteLast();
-            } else if (e.key === 'Escape') {
-                clearCalc();
-            } else if (e.key === '%') {
-                appendOp('%');
+        function copyReceipt() {
+            const entries = Object.entries(state.cart).filter(([_, qty]) => qty > 0);
+            if (entries.length === 0) {
+                showToast('Selecione ao menos 1 arma');
+                return;
             }
-        });
+
+            const isPartner = state.priceMode === 'partner';
+            let totalUnits = 0;
+            let totalPrice = 0;
+
+            let lines = [
+                `📋 **VENDA ESPANHA - EUFORIA RP** (${isPartner ? 'PARCERIA' : 'NORMAL'})`,
+                ``
+            ];
+
+            entries.forEach(([id, qty]) => {
+                const weapon = WEAPONS_DATA.find(w => w.id === id);
+                const unitPrice = isPartner ? weapon.partner : weapon.normal;
+                const subtotal = unitPrice * qty;
+                totalUnits += qty;
+                totalPrice += subtotal;
+                lines.push(`• ${qty}x ${weapon.name} — ${formatMoney(subtotal)}`);
+            });
+
+            lines.push(``);
+            lines.push(`📦 Total: **${totalUnits} un.** | 💰 Valor: **${formatMoney(totalPrice)}**`);
+
+            const textArea = document.createElement('textarea');
+            textArea.value = lines.join('\n');
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Pedido copiado!');
+            } catch (e) {
+                showToast('Erro ao copiar');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // =========================================================================
+        // MODO 2: DINHEIRO -> UNIDADES
+        // =========================================================================
+
+        function handleBudgetInput(input) {
+            const raw = input.value.replace(/\D/g, '');
+            const num = parseInt(raw, 10) || 0;
+            state.budget = num;
+            input.value = num > 0 ? num.toLocaleString('pt-BR') : '';
+            renderBudgetResults();
+        }
+
+        function addBudget(amount) {
+            state.budget += amount;
+            document.getElementById('budget-input').value = state.budget.toLocaleString('pt-BR');
+            renderBudgetResults();
+        }
+
+        function setBudget(amount) {
+            state.budget = amount;
+            document.getElementById('budget-input').value = amount > 0 ? amount.toLocaleString('pt-BR') : '';
+            renderBudgetResults();
+        }
+
+        function renderBudgetResults() {
+            const grid = document.getElementById('budget-results-grid');
+            const budget = state.budget;
+            const isPartner = state.priceMode === 'partner';
+
+            grid.innerHTML = WEAPONS_DATA.map(weapon => {
+                const unitPrice = isPartner ? weapon.partner : weapon.normal;
+                const maxUnits = Math.floor(budget / unitPrice);
+                const remainder = budget % unitPrice;
+                const canAfford = maxUnits > 0;
+
+                return `
+                    <div class="p-4 rounded-2xl bg-white/[0.03] backdrop-blur-xl border ${canAfford ? 'border-white/20' : 'border-white/5 opacity-50'} flex items-center justify-between transition-all">
+                        <div>
+                            <h3 class="font-bold text-sm text-white">${weapon.name}</h3>
+                            <span class="text-xs text-slate-400">${formatMoney(unitPrice)} / un</span>
+                            ${canAfford ? `<span class="block text-[11px] text-slate-400 mt-1">Troco: <strong class="text-slate-200">${formatMoney(remainder)}</strong></span>` : ''}
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl font-extrabold ${canAfford ? (isPartner ? 'text-emerald-400' : 'text-blue-400') : 'text-slate-600'}">
+                                ${maxUnits}
+                            </span>
+                            <span class="text-xs text-slate-400 block">unid.</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        window.onload = function() {
+            renderWeaponsList();
+            updateCartSummary();
+            renderBudgetResults();
+        };
     </script>
 </body>
 </html>
